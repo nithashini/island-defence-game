@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Island Defense – 2D Survival Game</title>
+  <!-- System Pixel Font Fallback for offline safety -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-container">
+    <!-- Top HUD Bar -->
+    <header id="hud">
+      <div class="hud-panel left-panel">
+        <div class="hud-item level-badge">
+          <span class="label">LEVEL</span>
+          <span id="level-display" class="value">1</span>
+        </div>
+        <div class="hud-item bar-item">
+          <div class="bar-header">
+            <span>❤️ PLAYER HEALTH</span>
+            <span id="player-hp-txt">100/100</span>
+          </div>
+          <div class="bar-container">
+            <div id="player-hp-bar" class="bar hp-fill"></div>
+          </div>
+        </div>
+        <div class="hud-item bar-item">
+          <div class="bar-header">
+            <span>🛡️ ISLAND HEALTH</span>
+            <span id="island-hp-txt">100/100</span>
+          </div>
+          <div class="bar-container">
+            <div id="island-hp-bar" class="bar island-fill"></div>
+          </div>
+        </div>
+        <div class="hud-item bar-item energy-bar">
+          <div class="bar-header">
+            <span>⚡ ENERGY</span>
+            <span id="player-energy-txt">100/100</span>
+          </div>
+          <div class="bar-container">
+            <div id="player-energy-bar" class="bar energy-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-panel center-panel">
+        <div class="timer-box">
+          <span class="timer-icon">⏳</span>
+          <span id="timer-display" class="timer-value">60s</span>
+        </div>
+        <div id="warning-banner" class="warning-banner hidden">
+          ⚠️ WAVE SURGE INCOMING! ⚠️
+        </div>
+      </div>
+
+      <div class="hud-panel right-panel">
+        <div class="resource-badge wood-badge" title="Wood (Press Space near trees)">
+          <span class="res-icon">🪵</span>
+          <span id="wood-display" class="res-val">0</span>
+        </div>
+        <div class="resource-badge stone-badge" title="Stones (Press Space near rocks)">
+          <span class="res-icon">🪨</span>
+          <span id="stone-display" class="res-val">0</span>
+        </div>
+        <div class="resource-badge coin-badge" title="Coins (Survive & bonus drops)">
+          <span class="res-icon">🪙</span>
+          <span id="coin-display" class="res-val">0</span>
+        </div>
+        <div class="score-badge">
+          <span class="label">SCORE</span>
+          <span id="score-display" class="score-val">0</span>
+        </div>
+        <div class="btn-group">
+          <button id="btn-audio" class="hud-btn" title="Toggle Sound (M)">🔊</button>
+          <button id="btn-pause" class="hud-btn" title="Pause Game (P)">⏸️</button>
+          <button id="btn-restart" class="hud-btn" title="Restart Level (R)">🔄</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Canvas Wrapper -->
+    <div id="canvas-wrapper">
+      <canvas id="gameCanvas" width="960" height="600"></canvas>
+
+      <!-- Action Indicator / Build Menu Tooltip -->
+      <div id="build-indicator" class="build-indicator hidden">
+        <div class="indicator-title">🛠️ DEFENSE CONSTRUCTION [B]</div>
+        <div class="indicator-options">
+          <span class="option active-opt">[1] Wood Wall (🪵 3)</span>
+          <span class="option">[2] Stone Barrier (🪵 2, 🪨 3)</span>
+          <span class="option">[3] Watch Tower (🪵 5, 🪨 5)</span>
+        </div>
+      </div>
+
+      <div id="prompt-float" class="prompt-float hidden">Press [SPACE] to Harvest</div>
+
+      <!-- Controls Overlay Footer -->
+      <div id="controls-hint">
+        <span><b>Move:</b> WASD / Arrows</span>
+        <span><b>Collect:</b> [SPACE]</span>
+        <span><b>Build:</b> [B] + [1/2/3]</span>
+        <span><b>Pause:</b> [P]</span>
+        <span><b>Restart:</b> [R]</span>
+        <span><b>Mute:</b> [M]</span>
+      </div>
+    </div>
+
+    <!-- Modals & Screens -->
+    <!-- Start / Level Select Modal -->
+    <div id="start-modal" class="modal-overlay">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h1 class="game-title">ISLAND DEFENSE</h1>
+          <p class="subtitle">2D Pixel Tropical Survival</p>
+        </div>
+        <div class="story-box">
+          <p>🌊 You are stranded on a remote tropical island besieged by furious ocean storms, rising flash floods, and destructive tidal waves!</p>
+          <p>Gather wood and stones, erect sturdy defenses, protect the heart of the island, and survive across 5 brutal environmental trials.</p>
+        </div>
+
+        <div class="level-select-container">
+          <h3>SELECT LEVEL</h3>
+          <div class="level-grid">
+            <button class="lvl-btn active" data-level="1">
+              <span class="lvl-num">LVL 1</span>
+              <span class="lvl-name">Beginner Island</span>
+              <span class="lvl-desc">Tide Watch & Basic Forts</span>
+              <span class="lvl-status">UNLOCKED</span>
+            </button>
+            <button class="lvl-btn locked" data-level="2">
+              <span class="lvl-num">LVL 2</span>
+              <span class="lvl-name">Storm Challenge</span>
+              <span class="lvl-desc">Heavy Rain & Fast Waves</span>
+              <span class="lvl-status">🔒 LOCKED</span>
+            </button>
+            <button class="lvl-btn locked" data-level="3">
+              <span class="lvl-num">LVL 3</span>
+              <span class="lvl-name">Flood Survival</span>
+              <span class="lvl-desc">Rising Tides & Flash Floods</span>
+              <span class="lvl-status">🔒 LOCKED</span>
+            </button>
+            <button class="lvl-btn locked" data-level="4">
+              <span class="lvl-num">LVL 4</span>
+              <span class="lvl-name">Extreme Storm</span>
+              <span class="lvl-desc">Massive Waves & Falling Debris</span>
+              <span class="lvl-status">🔒 LOCKED</span>
+            </button>
+            <button class="lvl-btn locked" data-level="5">
+              <span class="lvl-num">LVL 5</span>
+              <span class="lvl-name">Ultimate Defense</span>
+              <span class="lvl-desc">The Super Cyclone Apocalypse</span>
+              <span class="lvl-status">🔒 LOCKED</span>
+            </button>
+          </div>
+        </div>
+
+        <button id="btn-play-game" class="btn-primary big-btn">START SURVIVAL</button>
+      </div>
+    </div>
+
+    <!-- Pause Modal -->
+    <div id="pause-modal" class="modal-overlay hidden">
+      <div class="modal-card mini-card">
+        <h2>GAME PAUSED</h2>
+        <p>The island is holding its breath...</p>
+        <div class="modal-btn-row">
+          <button id="btn-resume" class="btn-primary">RESUME (P)</button>
+          <button id="btn-pause-restart" class="btn-secondary">RESTART LEVEL (R)</button>
+          <button id="btn-pause-menu" class="btn-secondary">LEVEL SELECT</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level Complete Modal -->
+    <div id="win-modal" class="modal-overlay hidden">
+      <div class="modal-card win-card">
+        <h2 id="win-title">LEVEL SURVIVED! 🎉</h2>
+        <p id="win-msg">You fortified the island and endured the storm!</p>
+        
+        <div class="stats-summary">
+          <div class="stat-col"><span class="s-label">Round Score</span><span id="win-score" class="s-val">0</span></div>
+          <div class="stat-col"><span class="s-label">Island Integrity</span><span id="win-island-hp" class="s-val">100%</span></div>
+          <div class="stat-col"><span class="s-label">Defenses Built</span><span id="win-defenses" class="s-val">0</span></div>
+        </div>
+
+        <div class="modal-btn-row">
+          <button id="btn-next-level" class="btn-primary">NEXT LEVEL ➔</button>
+          <button id="btn-win-replay" class="btn-secondary">REPLAY LEVEL</button>
+          <button id="btn-win-menu" class="btn-secondary">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="lose-modal" class="modal-overlay hidden">
+      <div class="modal-card lose-card">
+        <h2>ISLAND OVERWHELMED! 💀</h2>
+        <p id="lose-reason">The raging ocean broke through your defenses!</p>
+
+        <div class="stats-summary">
+          <div class="stat-col"><span class="s-label">Final Score</span><span id="lose-score" class="s-val">0</span></div>
+          <div class="stat-col"><span class="s-label">Time Endured</span><span id="lose-time" class="s-val">0s</span></div>
+        </div>
+
+        <div class="modal-btn-row">
+          <button id="btn-try-again" class="btn-primary">TRY AGAIN (R)</button>
+          <button id="btn-lose-menu" class="btn-secondary">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Victory Screen (Beaten Level 5) -->
+    <div id="victory-modal" class="modal-overlay hidden">
+      <div class="modal-card victory-card">
+        <h2>👑 MASTER DEFENDER OF THE SEAS! 👑</h2>
+        <p>You conquered all 5 environmental catastrophes and safeguarded the tropical paradise!</p>
+        <div class="trophy-display">🏆 🌴 🥥 🛡️ 🏆</div>
+        <div class="stats-summary">
+          <div class="stat-col"><span class="s-label">Grand Total Score</span><span id="vic-total-score" class="s-val">0</span></div>
+          <div class="stat-col"><span class="s-label">Total Coins</span><span id="vic-coins" class="s-val">0</span></div>
+        </div>
+        <div class="modal-btn-row">
+          <button id="btn-vic-restart" class="btn-primary">PLAY AGAIN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
