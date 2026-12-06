@@ -682,3 +682,13 @@ body::before {
 .score-card {
     padding: 12px 16px;
 }
+
+/* Commit 11 - Button hover improvement */
+button:hover {
+    filter: brightness(1.15);
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.97);
+}
