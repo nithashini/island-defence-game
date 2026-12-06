@@ -699,3 +699,12 @@ button:focus-visible {
     border-radius: 6px;
 }
 
+/* Commit 13 - Improve modal design */
+.modal-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.modal-card:hover {
+    box-shadow: 0 12px 35px rgba(0, 229, 255, 0.2);
+}
+
