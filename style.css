@@ -661,3 +661,10 @@ body::before {
     transform: translateY(-2px);
     border-color: var(--accent-gold);
 }
+
+/* Level button smooth animation */
+.lvl-btn {
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                border-color 0.2s ease;
+}
