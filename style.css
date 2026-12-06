@@ -629,3 +629,11 @@ body::before {
 .hidden {
   display: none !important;
 }
+
+/* Button keyboard focus improvement */
+button:focus-visible {
+    outline: 3px solid #00e5ff;
+    outline-offset: 4px;
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.6);
+}
+
