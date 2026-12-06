@@ -744,3 +744,49 @@ button:focus-visible {
                 0 0 25px rgba(0, 229, 255, 0.35);
 }
 
+/* Commit 16 - Improve Game UI Feedback */
+
+/* Smooth HUD button interaction */
+.hud-btn {
+    transition: background 0.25s ease,
+                border-color 0.25s ease,
+                transform 0.2s ease;
+}
+
+.hud-btn:hover {
+    background: linear-gradient(135deg, #37474f, #263238);
+    border-color: #00e5ff;
+}
+
+/* Highlight active level */
+.level-badge {
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.level-badge:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 12px rgba(255, 202, 40, 0.5);
+}
+
+/* Smooth timer appearance */
+.timer-box {
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.timer-box:hover {
+    border-color: #00e5ff;
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
+}
+
+/* Modal visual enhancement */
+.modal-card {
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.modal-card:hover {
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8),
+                0 0 25px rgba(0, 229, 255, 0.25);
+}
+
