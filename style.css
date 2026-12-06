@@ -847,3 +847,39 @@ button:focus-visible {
     }
 }
 
+/* Commit 18 - Game Panel Animations */
+
+/* Smooth resource panel transitions */
+.resource-badge {
+    transition: all 0.3s ease-in-out;
+}
+
+.resource-badge:hover {
+    transform: translateY(-3px);
+}
+
+/* HUD panel enhancement */
+.hud-panel {
+    transition: background-color 0.3s ease;
+}
+
+/* Build indicator animation */
+.build-indicator {
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.build-indicator:hover {
+    border-color: #00e5ff;
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+}
+
+/* Controls hint enhancement */
+#controls-hint {
+    transition: opacity 0.3s ease;
+}
+
+/* Smooth warning banner */
+.warning-banner {
+    transition: box-shadow 0.3s ease;
+}
+
