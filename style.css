@@ -790,3 +790,60 @@ button:focus-visible {
                 0 0 25px rgba(0, 229, 255, 0.25);
 }
 
+/* Commit 17 - Responsive Game Layout */
+
+/* Tablet screen support */
+@media screen and (max-width: 900px) {
+    #game-container {
+        width: 98vw;
+        max-width: 98vw;
+    }
+
+    #canvas-wrapper {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 8 / 5;
+    }
+
+    #hud {
+        flex-wrap: wrap;
+        padding: 8px;
+        gap: 6px;
+    }
+
+    .hud-panel {
+        gap: 6px;
+    }
+}
+
+/* Mobile screen support */
+@media screen and (max-width: 600px) {
+    #hud {
+        justify-content: center;
+        font-size: 8px;
+    }
+
+    .bar-item {
+        width: 75px;
+    }
+
+    .resource-badge {
+        font-size: 7px;
+        padding: 3px 4px;
+    }
+
+    .timer-box {
+        padding: 3px 6px;
+    }
+
+    .modal-card {
+        padding: 16px;
+        max-width: 95%;
+    }
+
+    #controls-hint {
+        gap: 6px;
+        font-size: 6px;
+    }
+}
+
