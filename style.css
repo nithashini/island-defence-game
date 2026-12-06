@@ -650,3 +650,14 @@ body::before {
         rgba(8, 18, 30, 0.95) 85%
     );
 }
+
+/* Resource badge hover effect */
+.resource-badge {
+    transition: transform 0.2s ease, 
+                border-color 0.2s ease;
+}
+
+.resource-badge:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-gold);
+}
