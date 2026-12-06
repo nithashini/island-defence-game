@@ -692,3 +692,10 @@ button:hover {
 button:active {
     transform: scale(0.97);
 }
+/* Commit 12 - Keyboard accessibility */
+button:focus-visible {
+    outline: 3px solid #ffd700;
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
