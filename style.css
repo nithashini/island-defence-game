@@ -641,3 +641,12 @@ button {
                 box-shadow 0.2s ease, 
                 background-color 0.2s ease;
 }
+
+/* Add a subtle background glow */
+body::before {
+    background: radial-gradient(
+        circle at center,
+        rgba(0, 229, 255, 0.12) 0%,
+        rgba(8, 18, 30, 0.95) 85%
+    );
+}
