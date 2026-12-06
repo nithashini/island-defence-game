@@ -625,9 +625,6 @@ body::before {
   animation: bounce 1s infinite alternate;
 }
 
-/* Hidden Utility */
-.hidden {
-  display: none !important;
 }
 
 /* Button keyboard focus improvement */
@@ -636,4 +633,11 @@ button:focus-visible {
     outline-offset: 4px;
     box-shadow: 0 0 12px rgba(0, 229, 255, 0.6);
 }
+ss
 
+/* Smooth button hover effect */
+button {
+    transition: transform 0.2s ease, 
+                box-shadow 0.2s ease, 
+                background-color 0.2s ease;
+}
