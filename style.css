@@ -668,3 +668,17 @@ body::before {
                 box-shadow 0.2s ease,
                 border-color 0.2s ease;
 }
+
+/* Commit 10 - Improve HUD spacing */
+#hud {
+    gap: 12px;
+}
+
+.resource-badge {
+    margin: 5px;
+    padding: 8px 12px;
+}
+
+.score-card {
+    padding: 12px 16px;
+}
